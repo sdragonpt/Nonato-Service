@@ -31,7 +31,13 @@ const CommunicationBubble = () => {
       }`}
     >
       {hasUnread && (
-        <span className="absolute inset-0 animate-ping rounded-2xl bg-primary/40 [animation-duration:2.5s]" aria-hidden />
+        // Pulsa 3 vezes e pára (a key recomeça-a quando chega outra mensagem):
+        // uma animação sem fim obrigava o ecrã a redesenhar-se sempre.
+        <span
+          key={unreadCount}
+          className="absolute inset-0 animate-ping rounded-2xl bg-primary/40 [animation-duration:2.5s] [animation-fill-mode:forwards] [animation-iteration-count:3]"
+          aria-hidden
+        />
       )}
       <MessageCircle className="relative h-5 w-5" />
       {hasUnread && (

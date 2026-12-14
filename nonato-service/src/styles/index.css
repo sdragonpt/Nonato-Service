@@ -52,8 +52,8 @@
     --radius: 0.75rem;
 
     /* Vidro */
-    --glass-bg: 240 6% 12% / 0.55;
-    --glass-bg-strong: 240 6% 10% / 0.82;
+    --glass-bg: 240 7% 10% / 0.97;
+    --glass-bg-strong: 240 6% 10% / 0.98;
     --glass-border: 0 0% 100% / 0.08;
     --glass-highlight: 0 0% 100% / 0.06;
 
@@ -102,17 +102,16 @@
 
 @layer components {
   /* Vidro: barra lateral, topo, cartões de destaque.
-     Regra de desempenho: no máximo ~3 camadas com blur visíveis ao mesmo
-     tempo — nunca em linhas de tabela nem em cartões repetidos numa grelha
-     (no Android/WebView o blur é caro). */
+     SEM backdrop-filter, de propósito: o desfoque era recalculado a cada
+     frame de scroll e deixava a app com poucos fps em PCs sem placa gráfica
+     dedicada e no Android. O aspeto vem do fundo quase opaco, do contorno e
+     do brilho no topo. Não voltar a pôr blur aqui nem nos fundos das janelas. */
   .glass {
     background-color: hsl(var(--glass-bg));
     border: 1px solid hsl(var(--glass-border));
     box-shadow:
       inset 0 1px 0 0 hsl(var(--glass-highlight)),
       0 8px 32px -12px rgb(0 0 0 / 0.6);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    backdrop-filter: blur(24px) saturate(150%);
   }
 
   /* Vidro mais opaco: janelas, menus, selects, popovers */
@@ -122,8 +121,6 @@
     box-shadow:
       inset 0 1px 0 0 hsl(var(--glass-highlight)),
       0 24px 64px -16px rgb(0 0 0 / 0.7);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    backdrop-filter: blur(24px) saturate(150%);
   }
 
   /* Superfície sólida: tabelas, formulários, listas densas */
@@ -141,21 +138,11 @@
   }
 }
 
-/* Sem suporte para blur, ou o utilizador pediu menos transparência:
-   o vidro passa a sólido. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  .glass-strong {
-    background-color: hsl(var(--card));
-  }
-}
-
+/* O utilizador pediu menos transparência: o vidro passa a sólido. */
 @media (prefers-reduced-transparency: reduce) {
   .glass,
   .glass-strong {
     background-color: hsl(var(--card));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 

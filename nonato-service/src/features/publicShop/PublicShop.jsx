@@ -824,7 +824,7 @@ const PublicShop = ({
                   </div>
 
                   {cart.length > 0 && (
-                    <div className="flex-shrink-0 border-t border-border bg-card/95 p-4 backdrop-blur-sm">
+                    <div className="flex-shrink-0 border-t border-border bg-card p-4">
                       <div className="mb-3">
                         <div className="flex justify-between items-center mb-2">
                           <p className="text-muted-foreground text-sm">
@@ -1567,7 +1567,7 @@ const PublicShop = ({
               </div>
             </div>
 
-            <DialogFooter className="p-4 border-t border-border flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-card/95 backdrop-blur-sm">
+            <DialogFooter className="p-4 border-t border-border flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-card">
               <Button
                 variant="outline"
                 onClick={() => setShowQuoteModal(false)}

@@ -17,6 +17,16 @@
 
 export const CHANGELOG = [
   {
+    n: 37,
+    versao: "1.23.2",
+    data: "2026-12-14",
+    titulo: "App mais fluida",
+    itens: [
+      { tipo: "melhoria", texto: "Deslizar nas páginas e abrir menus e janelas ficou mais leve, sobretudo em computadores e telemóveis mais modestos." },
+      { tipo: "melhoria", texto: "O botão das mensagens dá sinal quando há mensagens por ler e depois fica quieto, em vez de piscar sem parar." },
+    ],
+  },
+  {
     n: 36,
     versao: "1.23.1",
     data: "2026-11-27",
